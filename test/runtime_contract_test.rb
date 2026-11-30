@@ -16,4 +16,13 @@ class RuntimeContractTest < Minitest::Test
 
     assert_match(/\.collapse\.show\s*\{\s*display:block;\s*visibility:visible\s*\}/, css)
   end
+
+  def test_expanded_navbar_is_visible_without_mobile_show_state
+    css = ROOT.join("assets/css/bootstrap-compat.css").read
+
+    assert_match(
+      /@media \(min-width:\s*576px\)\s*\{\s*\.navbar-expand-sm \.navbar-collapse\s*\{\s*visibility:\s*visible;\s*\}\s*\}/,
+      css
+    )
+  end
 end
